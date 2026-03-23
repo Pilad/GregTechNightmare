@@ -47,7 +47,7 @@ public enum GTN_HatchElement implements IHatchElement<GTN_MultiBlockBase<?>> {
 
         @Override
         public long count(GTN_MultiBlockBase<?> gtnMultiBlockBase) {
-            return gtnMultiBlockBase.mSensorHatches.size();
+            return gtnMultiBlockBase.mSensorHatch.size();
         }
     },
 

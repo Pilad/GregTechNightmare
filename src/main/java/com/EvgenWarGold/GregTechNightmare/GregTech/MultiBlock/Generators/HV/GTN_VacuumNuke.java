@@ -293,7 +293,7 @@ public class GTN_VacuumNuke extends GTN_MultiBlockBase<GTN_VacuumNuke> {
 
             setEnergyGenerate(checkEnergy(eu, heat));
 
-            for (GTN_SensorHatch hatch : mSensorHatches) {
+            for (GTN_SensorHatch hatch : mSensorHatch) {
                 hatch.updateRedstoneOutput(heat);
             }
         }
