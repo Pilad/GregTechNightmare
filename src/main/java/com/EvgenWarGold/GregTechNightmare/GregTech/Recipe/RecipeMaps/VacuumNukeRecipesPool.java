@@ -21,13 +21,13 @@ public class VacuumNukeRecipesPool {
 
     private final static DecimalFormat df = new DecimalFormat("0.#");
     private final static int ROD_COUNT = 40;
-    private final static FluidStack IC2_COOLANT;
-    private final static FluidStack HOT_IC2_COOLANT;
-    private final static FluidStack SUPER_COOLANT;
-    private final static FluidStack HOT_SUPER_COOLANT;
-    private final static FluidStack GELID_CRYOTHEUM;
+    private static FluidStack IC2_COOLANT;
+    private static FluidStack HOT_IC2_COOLANT;
+    private static FluidStack SUPER_COOLANT;
+    private static FluidStack HOT_SUPER_COOLANT;
+    private static FluidStack GELID_CRYOTHEUM;
 
-    static {
+    public static void getFluids() {
         IC2_COOLANT = FluidRegistry.getFluidStack("ic2coolant", 0);
         HOT_IC2_COOLANT = FluidRegistry.getFluidStack("ic2hotcoolant", 0);
         SUPER_COOLANT = Materials.SuperCoolant.getFluid(0);
@@ -36,6 +36,8 @@ public class VacuumNukeRecipesPool {
     }
 
     public static void init() {
+        getFluids();
+
         addVacuumNukeRecipe(
             ItemList.RodThorium4,
             ItemList.DepletedRodThorium4,
@@ -149,11 +151,10 @@ public class VacuumNukeRecipesPool {
 
     private static void addVacuumNukeRecipe(ItemList input, ItemList output, FluidStack fluidInput,
         FluidStack fluidOutput, int duration, int tier, int eu, double temperature) {
+        GTRecipeBuilder recipeFake = GTValues.RA.stdBuilder();
 
-        GTRecipeBuilder builder = GTValues.RA.stdBuilder()
-            .itemInputs(input.get(ROD_COUNT))
+        recipeFake.itemInputs(input.get(ROD_COUNT))
             .itemOutputs(output.get(ROD_COUNT))
-            .fluidInputs(fluidInput)
             .eut(0)
             .duration(duration * 20)
             .fake()
@@ -162,13 +163,17 @@ public class VacuumNukeRecipesPool {
                 GTN_Utils.tr("gtn.recipe.utils.generating_eu", GTUtility.formatNumbers(eu)),
                 GTN_Utils.tr("gtn.recipe.utils.temperature_increase", df.format(temperature)));
 
-        if (fluidOutput != null) {
-            builder.fluidOutputs(fluidOutput);
+        if (fluidInput != null && fluidInput.getFluid() != null) {
+            recipeFake.fluidInputs(fluidInput);
         }
 
-        builder.addTo(GTN_Recipe.VacuumNukeRecipes);
+        if (fluidOutput != null && fluidOutput.getFluid() != null) {
+            recipeFake.fluidOutputs(fluidOutput);
+        }
 
-        GTRecipeBuilder hiddenBuilder = GTValues.RA.stdBuilder()
+        recipeFake.addTo(GTN_Recipe.VacuumNukeRecipes);
+
+        GTValues.RA.stdBuilder()
             .itemInputs(input.get(ROD_COUNT))
             .itemOutputs(output.get(ROD_COUNT))
             .eut(0)
@@ -176,13 +181,9 @@ public class VacuumNukeRecipesPool {
             .metadata(SimpleMetaData.MULTIBLOCK_TIER, tier)
             .metadata(SimpleMetaData.GENERATING_EU, eu)
             .metadata(SimpleMetaData.FLUID_INPUT, fluidInput)
+            .metadata(SimpleMetaData.FLUID_OUTPUT, fluidOutput)
             .metadata(SimpleMetaData.TEMPERATURE_INCREASE, temperature)
-            .hidden();
-
-        if (fluidOutput != null) {
-            hiddenBuilder.metadata(SimpleMetaData.FLUID_OUTPUT, fluidOutput);
-        }
-
-        hiddenBuilder.addTo(GTN_Recipe.VacuumNukeRecipes);
+            .hidden()
+            .addTo(GTN_Recipe.VacuumNukeRecipes);
     }
 }
