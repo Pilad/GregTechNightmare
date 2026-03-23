@@ -148,21 +148,26 @@ public class VacuumNukeRecipesPool {
 
     private static void addVacuumNukeRecipe(ItemList input, ItemList output, FluidStack fluidInput,
         FluidStack fluidOutput, int duration, int tier, int eu, double temperature) {
-        GTValues.RA.stdBuilder()
+
+        GTRecipeBuilder builder = GTValues.RA.stdBuilder()
             .itemInputs(input.get(ROD_COUNT))
             .itemOutputs(output.get(ROD_COUNT))
             .fluidInputs(fluidInput)
-            .fluidOutputs(fluidOutput)
             .eut(0)
             .duration(duration * 20)
             .fake()
             .setNEIDesc(
                 GTN_Utils.tr("gtn.recipe.utils.multiblock_tier." + tier),
                 GTN_Utils.tr("gtn.recipe.utils.generating_eu", GTUtility.formatNumbers(eu)),
-                GTN_Utils.tr("gtn.recipe.utils.temperature_increase", df.format(temperature)))
-            .addTo(GTN_Recipe.VacuumNukeRecipes);
+                GTN_Utils.tr("gtn.recipe.utils.temperature_increase", df.format(temperature)));
 
-        GTValues.RA.stdBuilder()
+        if (fluidOutput != null) {
+            builder.fluidOutputs(fluidOutput);
+        }
+
+        builder.addTo(GTN_Recipe.VacuumNukeRecipes);
+
+        GTRecipeBuilder hiddenBuilder = GTValues.RA.stdBuilder()
             .itemInputs(input.get(ROD_COUNT))
             .itemOutputs(output.get(ROD_COUNT))
             .eut(0)
@@ -170,9 +175,13 @@ public class VacuumNukeRecipesPool {
             .metadata(SimpleMetaData.MULTIBLOCK_TIER, tier)
             .metadata(SimpleMetaData.GENERATING_EU, eu)
             .metadata(SimpleMetaData.FLUID_INPUT, fluidInput)
-            .metadata(SimpleMetaData.FLUID_OUTPUT, fluidOutput)
             .metadata(SimpleMetaData.TEMPERATURE_INCREASE, temperature)
-            .hidden()
-            .addTo(GTN_Recipe.VacuumNukeRecipes);
+            .hidden();
+
+        if (fluidOutput != null) {
+            hiddenBuilder.metadata(SimpleMetaData.FLUID_OUTPUT, fluidOutput);
+        }
+
+        hiddenBuilder.addTo(GTN_Recipe.VacuumNukeRecipes);
     }
 }
