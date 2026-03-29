@@ -10,7 +10,6 @@ import java.util.List;
 
 import com.EvgenWarGold.GregTechNightmare.GregTech.Api.MultiblockArea;
 import com.EvgenWarGold.GregTechNightmare.GregTech.Api.MultiblockOffsets;
-import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.ElementBuilder;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.GTN_Casings;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.GTN_MultiBlockBase;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.GTN_MultiBlockTooltipBuilder;
@@ -75,14 +74,9 @@ public class GTN_MediumPowerWireMill extends GTN_MultiBlockBase<GTN_MediumPowerW
     @Override
     public IStructureDefinition<GTN_MediumPowerWireMill> getStructureDefinition() {
         return buildStructureDefinition(
-            builder -> builder.addElement('B', GTN_Casings.SteelGearBoxCasing.asElement())
-                .addElement('C', GTN_Casings.TintedGlassBlack.asElement())
-                .addElement(
-                    'A',
-                    ElementBuilder.create(GTN_MediumPowerWireMill.class, this)
-                        .hatches(InputBus, OutputBus, Energy, Maintenance)
-                        .casing(mainCasing)
-                        .build()));
+            builder -> builder.addCasing('B', GTN_Casings.SteelGearBoxCasing)
+                .addAllGlasses('C')
+                .addMainCasing('A', b -> b.hatches(InputBus, OutputBus, Energy, Maintenance)));
     }
 
     @Override

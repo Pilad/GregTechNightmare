@@ -6,7 +6,6 @@ import static gregtech.api.enums.HatchElement.InputBus;
 import static gregtech.api.enums.HatchElement.InputHatch;
 import static gregtech.api.enums.HatchElement.Muffler;
 import static gregtech.api.enums.HatchElement.OutputBus;
-import static gregtech.api.util.GTStructureUtility.chainAllGlasses;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -28,7 +27,6 @@ import org.jetbrains.annotations.NotNull;
 
 import com.EvgenWarGold.GregTechNightmare.GregTech.Api.MultiblockArea;
 import com.EvgenWarGold.GregTechNightmare.GregTech.Api.MultiblockOffsets;
-import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.ElementBuilder;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.GTN_Casings;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.GTN_MultiBlockBase;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.GTN_MultiBlockTooltipBuilder;
@@ -117,18 +115,15 @@ public class GTN_BloodEnchanter extends GTN_MultiBlockBase<GTN_BloodEnchanter> {
     @Override
     public IStructureDefinition<GTN_BloodEnchanter> getStructureDefinition() {
         return buildStructureDefinition(
-            builder -> builder.addElement('A', chainAllGlasses())
+            builder -> builder.addAllGlasses('A')
                 .addElement('C', ofBlock(ritualStone, 0))
                 .addElement('D', ofBlock(ModBlocks.blockPedestal, 0))
                 .addElement('E', ofBlock(ModBlocks.blockMasterStone, 0))
                 .addElement('F', ofBlock(ModBlocks.blockAltar, 0))
-                .addElement(
+                .addMainCasing(
                     'B',
-                    ElementBuilder.create(GTN_BloodEnchanter.class, this)
-                        .casing(mainCasing)
-                        .hatches(InputBus, InputHatch, Muffler, OutputBus)
-                        .tileAdder(GTN_BloodEnchanter::addInfusionProvider)
-                        .build()));
+                    b -> b.hatches(InputBus, InputHatch, Muffler, OutputBus)
+                        .tileAdder(GTN_BloodEnchanter::addInfusionProvider)));
     }
 
     @Override

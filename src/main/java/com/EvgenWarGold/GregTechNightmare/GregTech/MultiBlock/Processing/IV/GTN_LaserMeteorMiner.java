@@ -6,7 +6,6 @@ import static gregtech.api.enums.HatchElement.Maintenance;
 import static gregtech.api.enums.HatchElement.OutputBus;
 import static gregtech.api.enums.TierEU.RECIPE_LuV;
 import static gregtech.api.enums.TierEU.RECIPE_ZPM;
-import static gregtech.api.util.GTStructureUtility.chainAllGlasses;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -32,7 +31,6 @@ import org.jetbrains.annotations.NotNull;
 import com.EvgenWarGold.GregTechNightmare.GregTech.Api.MultiblockArea;
 import com.EvgenWarGold.GregTechNightmare.GregTech.Api.MultiblockOffsets;
 import com.EvgenWarGold.GregTechNightmare.GregTech.GTN_ItemList;
-import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.ElementBuilder;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.GTN_Casings;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.GTN_MultiBlockBase;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.GTN_MultiBlockTooltipBuilder;
@@ -157,16 +155,11 @@ public class GTN_LaserMeteorMiner extends GTN_MultiBlockBase<GTN_LaserMeteorMine
     @Override
     public IStructureDefinition<GTN_LaserMeteorMiner> getStructureDefinition() {
         return buildStructureDefinition(
-            builder -> builder.addElement('A', chainAllGlasses())
-                .addElement('C', GTN_Casings.NaquadahCoilBlock.asElement())
-                .addElement('B', GTN_Casings.CleanStainlessSteelMachineCasing.asElement())
-                .addElement('E', GTN_Casings.ThermallyInsulatedCasing.asElement())
-                .addElement(
-                    'D',
-                    ElementBuilder.create(GTN_LaserMeteorMiner.class, this)
-                        .casing(mainCasing)
-                        .hatches(InputBus, OutputBus, Energy, Maintenance)
-                        .build()));
+            builder -> builder.addAllGlasses('A')
+                .addCasing('C', GTN_Casings.NaquadahCoilBlock)
+                .addCasing('B', GTN_Casings.CleanStainlessSteelMachineCasing)
+                .addCasing('E', GTN_Casings.ThermallyInsulatedCasing)
+                .addMainCasing('D', b -> b.hatches(InputBus, OutputBus, Energy, Maintenance)));
     }
 
     @Override

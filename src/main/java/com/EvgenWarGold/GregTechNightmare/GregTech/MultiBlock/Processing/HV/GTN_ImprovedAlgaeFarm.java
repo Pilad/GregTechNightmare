@@ -16,15 +16,13 @@ import org.jetbrains.annotations.NotNull;
 
 import com.EvgenWarGold.GregTechNightmare.GregTech.Api.MultiblockArea;
 import com.EvgenWarGold.GregTechNightmare.GregTech.Api.MultiblockOffsets;
-import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.ElementBuilder;
+import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.CasingData;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.GTN_Casings;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.GTN_MultiBlockBase;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.GTN_MultiBlockTooltipBuilder;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.GTN_ProcessingLogic;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.OverclockType;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.StructureVariant;
-import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.TierData;
-import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.TieredElementBuilder;
 import com.EvgenWarGold.GregTechNightmare.GregTech.Recipe.GTN_Recipe;
 import com.EvgenWarGold.GregTechNightmare.Utils.Authors;
 import com.gtnewhorizon.structurelib.structure.IStructureDefinition;
@@ -44,7 +42,7 @@ public class GTN_ImprovedAlgaeFarm extends GTN_MultiBlockBase<GTN_ImprovedAlgaeF
 
     private static final int WATER_PER_RECIPE = 1000;
     private static final int FERTILIZER_MULTIPLIER = 2;
-    private final TierData machineCasing = createTierData("machinecasing");
+    private final CasingData machineCasing = createCasingData("machinecasing");
 
     public GTN_ImprovedAlgaeFarm(int id, String name) {
         super(id, name);
@@ -87,29 +85,23 @@ public class GTN_ImprovedAlgaeFarm extends GTN_MultiBlockBase<GTN_ImprovedAlgaeF
     public IStructureDefinition<GTN_ImprovedAlgaeFarm> getStructureDefinition() {
         return buildStructureDefinition(
             builder -> builder.addElement('C', ofBlock(Blocks.water, 0))
-                .addElement(
+                .addTierCasing(
                     'A',
-                    TieredElementBuilder.create(machineCasing, GTN_ImprovedAlgaeFarm.class)
-                        .casings(
-                            GTN_Casings.LVMachineCasing,
-                            GTN_Casings.MVMachineCasing,
-                            GTN_Casings.HVMachineCasing,
-                            GTN_Casings.EVMachineCasing,
-                            GTN_Casings.IVMachineCasing,
-                            GTN_Casings.LuVMachineCasing,
-                            GTN_Casings.UVMachineCasing,
-                            GTN_Casings.UHVMachineCasing,
-                            GTN_Casings.UEVMachineCasing,
-                            GTN_Casings.UIVMachineCasing,
-                            GTN_Casings.UMVMachineCasing,
-                            GTN_Casings.UXVMachineCasing)
-                        .build())
-                .addElement(
-                    'B',
-                    ElementBuilder.create(GTN_ImprovedAlgaeFarm.class, this)
-                        .casing(GTN_Casings.SterileFarmCasing)
-                        .hatches(InputBus, InputHatch, OutputBus)
-                        .build()));
+                    machineCasing,
+                    b -> b.casings(
+                        GTN_Casings.LVMachineCasing,
+                        GTN_Casings.MVMachineCasing,
+                        GTN_Casings.HVMachineCasing,
+                        GTN_Casings.EVMachineCasing,
+                        GTN_Casings.IVMachineCasing,
+                        GTN_Casings.LuVMachineCasing,
+                        GTN_Casings.UVMachineCasing,
+                        GTN_Casings.UHVMachineCasing,
+                        GTN_Casings.UEVMachineCasing,
+                        GTN_Casings.UIVMachineCasing,
+                        GTN_Casings.UMVMachineCasing,
+                        GTN_Casings.UXVMachineCasing))
+                .addMainCasing('B', b -> b.hatches(InputBus, InputHatch, OutputBus)));
     }
 
     @Override
@@ -143,18 +135,19 @@ public class GTN_ImprovedAlgaeFarm extends GTN_MultiBlockBase<GTN_ImprovedAlgaeF
         return false;
     }
 
-    private static final int[] MAX_PARALLELS_BY_TIER = { 16, // LV
-        32, // MV
-        64, // HV
-        128, // EV
-        256, // IV
-        512, // LuV
+    private static final int[] MAX_PARALLELS_BY_TIER = { 4, // LV
+        8, // MV
+        16, // HV
+        32, // EV
+        64, // IV
+        128, // LuV
+        512, // ZPM
         1024, // UV
         2048, // UHV
         4096, // UEV
         8192, // UIV
         16384, // UMV
-        32768 // UXV
+        Integer.MAX_VALUE // UXV
     };
 
     @Override

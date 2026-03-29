@@ -1,5 +1,7 @@
 package com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.STEAM;
 
+import static com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.GTN_HatchElement.SteamInputBus;
+import static com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.GTN_HatchElement.SteamOutputBus;
 import static com.EvgenWarGold.GregTechNightmare.Utils.GTN_InventoryUtils.fluidListToArray;
 import static com.EvgenWarGold.GregTechNightmare.Utils.GTN_InventoryUtils.itemListToArray;
 import static gregtech.api.enums.HatchElement.OutputHatch;
@@ -16,9 +18,7 @@ import org.jetbrains.annotations.NotNull;
 
 import com.EvgenWarGold.GregTechNightmare.GregTech.Api.MultiblockArea;
 import com.EvgenWarGold.GregTechNightmare.GregTech.Api.MultiblockOffsets;
-import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.ElementBuilder;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.GTN_Casings;
-import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.GTN_HatchElement;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.GTN_MultiBlockBase;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.GTN_MultiBlockTooltipBuilder;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.MultiBlockClasses.GTN_ProcessingLogic;
@@ -63,13 +63,14 @@ public class GTN_AdvancedCokeOven extends GTN_MultiBlockBase<GTN_AdvancedCokeOve
                 "CokeOven",
                 // spotless:off
                 new String[][]{
-                    {"AAA","AAA","AAA"},
-                    {"A~A","AAA","AAA"},
-                    {"AAA","AAA","AAA"}
+                    {"  A  "," AAA ","  A  ","     "},
+                    {" AAA "," AAA "," AAA ","     "},
+                    {" A~A ","AAAAA"," AAA ","  A  "},
+                    {" AAA ","AAAAA"," AAA ","  A  "}
                 },
                 //spotless:on
-                new MultiblockOffsets(1, 1, 0),
-                new MultiblockArea(3, 3, 3),
+                new MultiblockOffsets(2, 2, 0),
+                new MultiblockArea(5, 4, 4),
                 1,
                 GTN_Casings.CokeOvenCasing));
     }
@@ -93,12 +94,7 @@ public class GTN_AdvancedCokeOven extends GTN_MultiBlockBase<GTN_AdvancedCokeOve
     @Override
     public IStructureDefinition<GTN_AdvancedCokeOven> getStructureDefinition() {
         return buildStructureDefinition(
-            builder -> builder.addElement(
-                'A',
-                ElementBuilder.create(GTN_AdvancedCokeOven.class, this)
-                    .hatches(GTN_HatchElement.SteamInputBus, GTN_HatchElement.SteamOutputBus, OutputHatch)
-                    .casing(mainCasing)
-                    .build()));
+            builder -> builder.addMainCasing('A', b -> b.hatches(SteamInputBus, SteamOutputBus, OutputHatch)));
     }
 
     @Override
