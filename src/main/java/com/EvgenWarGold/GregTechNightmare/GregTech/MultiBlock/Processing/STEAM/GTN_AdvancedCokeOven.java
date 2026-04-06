@@ -63,14 +63,13 @@ public class GTN_AdvancedCokeOven extends GTN_MultiBlockBase<GTN_AdvancedCokeOve
                 "CokeOven",
                 // spotless:off
                 new String[][]{
-                    {"  A  "," AAA ","  A  ","     "},
-                    {" AAA "," AAA "," AAA ","     "},
-                    {" A~A ","AAAAA"," AAA ","  A  "},
-                    {" AAA ","AAAAA"," AAA ","  A  "}
+                    {"AAA","AAA","AAA"},
+                    {"A~A","AAA","AAA"},
+                    {"AAA","AAA","AAA"}
                 },
                 //spotless:on
-                new MultiblockOffsets(2, 2, 0),
-                new MultiblockArea(5, 4, 4),
+                new MultiblockOffsets(1, 1, 0),
+                new MultiblockArea(3, 3, 3),
                 1,
                 GTN_Casings.CokeOvenCasing));
     }
