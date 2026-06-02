@@ -30,49 +30,57 @@ public class AdvancedBBFRecipesPool {
         fuels.add(new DataFuels(
             GTN_OreDict.getGem(Materials.Coal),
             1,
-            1
+            1,
+            false
         ));
 
         fuels.add(new DataFuels(
             GTN_OreDict.getGem(Materials.Charcoal),
             1,
-            1
+            1,
+            false
         ));
 
         fuels.add(new DataFuels(
             GTN_OreDict.getGem(Materials.Diamond),
             40,
-            64
+            64,
+            true
         ));
 
         fuels.add(new DataFuels(
             GTN_OreDict.getDust(Materials.Coal),
             1,
-            1
+            1,
+            false
         ));
 
         fuels.add(new DataFuels(
             GTN_OreDict.getDust(Materials.Charcoal),
             1,
-            1
+            1,
+            false
         ));
 
         fuels.add(new DataFuels(
             GTN_OreDict.getDust(Materials.Diamond),
             40,
-            64
+            64,
+            true
         ));
 
         fuels.add(new DataFuels(
             GTN_OreDict.getBlock(Materials.Coal),
             8,
-            10
+            10,
+            false
         ));
 
         fuels.add(new DataFuels(
             GTN_OreDict.getBlock(Materials.Charcoal),
             8,
-            10
+            10,
+            false
         ));
 
         materials.add(new DataMaterial(Materials.Garnierite, Materials.Nickel));
@@ -126,9 +134,11 @@ public class AdvancedBBFRecipesPool {
 
         for (DataMaterial mat : materials) {
             for (DataFuels fuel : fuels) {
+                if (fuel.skipForCustom) continue;
+
                 ItemStack dustInput = GTN_OreDict.getDust(mat.inputMaterial)
                     .copy();
-                dustInput.stackSize = 2;
+                dustInput.stackSize = 2 * fuel.modifierOutput;
 
                 ItemStack fuelInput = fuel.itemStack.copy();
                 fuelInput.stackSize = 2;
@@ -152,11 +162,13 @@ public class AdvancedBBFRecipesPool {
         public final ItemStack itemStack;
         public final int modifierDuration;
         public final int modifierOutput;
+        public final boolean skipForCustom;
 
-        public DataFuels(ItemStack itemStack, int modifierDuration, int modifierOutput) {
+        public DataFuels(ItemStack itemStack, int modifierDuration, int modifierOutput, boolean skipForCustom) {
             this.itemStack = itemStack;
             this.modifierDuration = modifierDuration;
             this.modifierOutput = modifierOutput;
+            this.skipForCustom = skipForCustom;
         }
     }
 
